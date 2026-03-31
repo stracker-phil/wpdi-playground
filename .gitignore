@@ -1,0 +1,6 @@
+vendor/
+composer.lock
+**/cache/
+
+.ddev/wordpress/
+!.ddev/mutagen/mutagen.yml

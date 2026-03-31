@@ -1,0 +1,32 @@
+#!/bin/bash
+
+WP_ROOT=".ddev/wordpress"
+
+if [ -f "$WP_ROOT/wp-load.php" ]; then
+  wp plugin activate wpdi-playground
+
+  echo "WordPress already installed. Activated the demo plugin"
+  exit
+fi
+
+wp core download
+
+# Install WordPress
+wp core install \
+  --title="WPDI Playground" \
+  --admin_user="admin" \
+  --admin_password="admin" \
+  --url="${DDEV_PRIMARY_URL}" \
+  --admin_email="admin@example.com" \
+  --skip-email
+
+wp plugin is-installed akismet && wp plugin uninstall akismet
+wp plugin is-installed hello && wp plugin uninstall hello
+
+# Activate the demo plugin
+wp plugin activate wpdi-playground
+
+# Create the .htaccess file
+wp rewrite flush --hard
+
+echo -e "\nInstalled WordPress. Activated demo plugin\nRun next:\n\n- ddev launch\n"

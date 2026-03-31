@@ -1,0 +1,11 @@
+path: .ddev/wordpress
+di clear:
+  dir: .ddev/wordpress/wp-content/plugins/wpdi-playground
+di compile:
+  dir: .ddev/wordpress/wp-content/plugins/wpdi-playground
+di inspect:
+  dir: .ddev/wordpress/wp-content/plugins/wpdi-playground
+di list:
+  dir: .ddev/wordpress/wp-content/plugins/wpdi-playground
+di depends:
+  dir: .ddev/wordpress/wp-content/plugins/wpdi-playground

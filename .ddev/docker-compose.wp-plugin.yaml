@@ -1,0 +1,7 @@
+services:
+  web:
+    volumes:
+      # The plugin is mounted in :rw mode, as it's not reliably possible to mount
+      # the /cache sub-dir in writable mode inside a :ro parent folder. This is a
+      # Docker restriction.
+      - ../demo-plugin/:/var/www/html/.ddev/wordpress/wp-content/plugins/${DDEV_PROJECT}:rw
