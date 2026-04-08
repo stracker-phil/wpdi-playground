@@ -1,0 +1,14 @@
+{
+    "name": "wpdi/playground-wp-plugin",
+    "description": "WordPress plugin demo for the WPDI dependency injection library",
+    "type": "wordpress-plugin",
+    "require": {
+        "php": ">=8.1",
+        "stracker-phil/wpdi": "dev-main"
+    },
+    "autoload": {
+        "psr-4": {
+            "WpdiDemo\\": "src/"
+        }
+    }
+}
